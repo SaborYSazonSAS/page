@@ -40,11 +40,26 @@ header.nav.compacto .nav-inner{padding:.6rem 0;}
   .menu-btn{display:flex;}
   #menu-movil{display:flex !important;}
 }
-@media(min-width:1024px) and (max-width:1180px){
+@media(min-width:1024px) and (max-width:1340px){
   header.nav .logo{font-size:1.05rem;}
   .nav-links{font-size:.84rem;}
   .nav-cta{padding:.8em 1.2em;font-size:.85rem;}
 }
+/* "Sistema de gestión documental" es largo: va en dos renglones si la pantalla no es muy ancha */
+.nav-links{align-items:center;}
+header.nav .logo,.nav-links,.nav-cta{flex-shrink:0;}
+@media(min-width:1024px) and (max-width:1439px){
+  .nav-links{gap:clamp(.7rem,1.35vw,1.5rem);}
+  .nav-links .enlace-sgd{white-space:normal;width:9.6em;line-height:1.2;}
+}
+@media(min-width:1024px) and (max-width:1180px){
+  header.nav .nav-inner{width:96%;gap:.8rem;}
+  header.nav .logo{font-size:.95rem;gap:.45rem;}
+  header.nav .logo-img{width:36px;height:36px;}
+  .nav-links{font-size:.78rem;gap:.7rem;}
+  .nav-cta{padding:.7em 1em;font-size:.8rem;}
+}
+@media(min-width:1440px){header.nav .nav-inner{width:min(1400px,94%);}}
 #menu-movil:not(.abierto){visibility:hidden;}
 #menu-movil.abierto{max-height:560px;}
 #menu-movil svg{width:16px;height:16px;vertical-align:-2px;margin-right:.4em;}
