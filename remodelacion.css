@@ -45,21 +45,17 @@ header.nav.compacto .nav-inner{padding:.6rem 0;}
   .nav-links{font-size:.84rem;}
   .nav-cta{padding:.8em 1.2em;font-size:.85rem;}
 }
-/* "Sistema de gestión documental" es largo: va en dos renglones si la pantalla no es muy ancha */
-.nav-links{align-items:center;}
+/* "Sistema de gestión documental" es largo: en la barra va siempre en dos renglones */
+.nav-links{align-items:center;font-size:.88rem;gap:clamp(.7rem,1.3vw,1.5rem);}
 header.nav .logo,.nav-links,.nav-cta{flex-shrink:0;}
-@media(min-width:1024px) and (max-width:1439px){
-  .nav-links{gap:clamp(.7rem,1.35vw,1.5rem);}
-  .nav-links .enlace-sgd{white-space:normal;width:9.6em;line-height:1.2;}
-}
-@media(min-width:1024px) and (max-width:1180px){
+.nav-links .enlace-sgd{white-space:normal;width:9.6em;line-height:1.2;}
+@media(min-width:1024px) and (max-width:1240px){
   header.nav .nav-inner{width:96%;gap:.8rem;}
   header.nav .logo{font-size:.95rem;gap:.45rem;}
   header.nav .logo-img{width:36px;height:36px;}
   .nav-links{font-size:.78rem;gap:.7rem;}
   .nav-cta{padding:.7em 1em;font-size:.8rem;}
 }
-@media(min-width:1440px){header.nav .nav-inner{width:min(1400px,94%);}}
 #menu-movil:not(.abierto){visibility:hidden;}
 #menu-movil.abierto{max-height:560px;}
 #menu-movil svg{width:16px;height:16px;vertical-align:-2px;margin-right:.4em;}
@@ -186,6 +182,31 @@ header.nav:has(#menu-movil.abierto) ~ .mascota-flotante{opacity:0;}
 #politicas .tarjeta-valor .icono-valor svg{width:27px;height:27px;}
 #politicas .tarjeta-valor h4{font-size:1.4rem;}
 #politicas .tarjeta-valor p{font-size:.97rem;line-height:1.7;}
+
+/* ---------- Sistema de gestión documental ---------- */
+.grid-documentos{--col:1;--esp:1.3rem;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--esp);}
+@media(min-width:420px){.grid-documentos{--col:2;}}
+@media(min-width:900px){.grid-documentos{--col:4;}}
+.tarjeta-doc{
+  width:calc((100% - (var(--col) - 1) * var(--esp)) / var(--col));
+  min-height:clamp(150px,18vw,200px);padding:1.5rem 1rem;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;text-align:center;
+  background:var(--blanco);border-radius:22px;box-shadow:var(--sombra);
+  border-top:4px solid var(--acento-valor, var(--dorado));
+  transition:transform .4s var(--curva), box-shadow .4s ease;
+}
+.tarjeta-doc h3{font-size:clamp(.95rem,1.45vw,1.12rem);line-height:1.3;text-transform:uppercase;letter-spacing:.02em;}
+.num-doc{
+  width:62px;height:62px;border-radius:20px;display:grid;place-items:center;
+  font-family:'Fraunces',serif;font-weight:700;font-size:1.6rem;color:var(--verde-oscuro);
+  background:color-mix(in srgb, var(--acento-valor, var(--dorado)) 16%, white);
+  transition:transform .35s var(--rebote);animation:flotar-suave 4.5s ease-in-out infinite;
+}
+.tarjeta-doc:nth-child(even) .num-doc{animation-delay:-2.2s;}
+@media(hover:hover){
+  .tarjeta-doc:hover{transform:translateY(-10px);box-shadow:var(--sombra-alta);}
+  .tarjeta-doc:hover .num-doc{transform:scale(1.15) rotate(-8deg);}
+}
 
 /* ---------- Servicios ---------- */
 .grid-servicios{gap:1.6rem;}
