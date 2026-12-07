@@ -1,8 +1,12 @@
 // Menú móvil
   const menuBtn = document.getElementById('menuBtn');
   const menuMovil = document.getElementById('menu-movil');
-  menuBtn.addEventListener('click', () => menuMovil.classList.toggle('abierto'));
-  menuMovil.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menuMovil.classList.remove('abierto')));
+  function alternarMenu(abrir){
+    menuMovil.classList.toggle('abierto', abrir);
+    menuBtn.setAttribute('aria-expanded', menuMovil.classList.contains('abierto'));
+  }
+  menuBtn.addEventListener('click', () => alternarMenu());
+  menuMovil.querySelectorAll('a').forEach(a => a.addEventListener('click', () => alternarMenu(false)));
 
   // Organigrama y mapa de procesos interactivos (clic para desplegar/ocultar)
   document.querySelectorAll('[data-toggle]').forEach(el => {
@@ -15,24 +19,91 @@
     });
   });
 
-  // Animación al hacer scroll (con aparición escalonada por grupo)
+  const prefiereMenosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Animaciones de entrada (los estilos están en remodelacion.css) ----------
+  // Stagger: cada hijo de .escalonado recibe el efecto con un retraso creciente
+  document.querySelectorAll('.escalonado').forEach(grupo => {
+    const inicio = Number(grupo.dataset.inicio || 0);
+    [...grupo.children].forEach((hijo, i) => {
+      hijo.classList.add('anim-' + grupo.dataset.efecto);
+      hijo.style.setProperty('--retraso', inicio + (i % 4) * 130 + 'ms');
+    });
+  });
+
+  // Text Reveal: separa el título en palabras que suben una tras otra
+  document.querySelectorAll('.anim-texto').forEach(titulo => {
+    if (!prefiereMenosMovimiento) {
+      const texto = titulo.textContent.trim();
+      titulo.setAttribute('aria-label', texto);
+      titulo.textContent = '';
+      texto.split(/\s+/).forEach((palabra, i) => {
+        const marco = document.createElement('span');
+        const interior = document.createElement('span');
+        marco.className = 'palabra';
+        marco.setAttribute('aria-hidden', 'true');
+        interior.style.setProperty('--i', i);
+        interior.textContent = palabra;
+        marco.append(interior);
+        titulo.append(i ? ' ' : '', marco);
+      });
+    }
+    titulo.classList.add('listo');
+  });
+
+  const CLASES_ENTRADA = ['anim-fade', 'anim-subir', 'anim-zoom'];
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.anim-fade, .anim-subir, .anim-zoom, .anim-texto').forEach(el => observer.observe(el));
 
-  const contadorPorPadre = new Map();
-  document.querySelectorAll('.reveal').forEach(el => {
-    const padre = el.parentElement;
-    const indice = contadorPorPadre.get(padre) || 0;
-    contadorPorPadre.set(padre, indice + 1);
-    el.style.transitionDelay = Math.min(indice * 80, 400) + 'ms';
-    observer.observe(el);
+  // Al terminar la entrada se limpian las clases para no interferir con el hover
+  document.addEventListener('animationend', (e) => {
+    if (['fade-in', 'slide-up', 'zoom-in'].includes(e.animationName) && !e.pseudoElement) {
+      e.target.classList.remove('visible', ...CLASES_ENTRADA);
+    }
   });
+
+  // ---------- Smooth Scroll (si Lenis no carga, queda el desplazamiento normal) ----------
+  if (window.Lenis && !prefiereMenosMovimiento) {
+    const lenis = new Lenis({ lerp: 0.1 });
+    const cuadro = (t) => { lenis.raf(t); requestAnimationFrame(cuadro); };
+    requestAnimationFrame(cuadro);
+  }
+
+  // ---------- Parallax y menú compacto ----------
+  const navegacion = document.querySelector('header.nav');
+  const capasParallax = document.querySelectorAll('[data-parallax]');
+  const fotosParallax = document.querySelectorAll('.item-galeria img');
+  const seccionCobertura = document.getElementById('cobertura');
+  // -1 cuando el elemento entra por abajo, 0 en el centro, 1 cuando sale por arriba
+  function posicionEnPantalla(el){
+    const r = el.getBoundingClientRect();
+    const p = (window.innerHeight / 2 - (r.top + r.height / 2)) / ((window.innerHeight + r.height) / 2);
+    return Math.max(-1, Math.min(1, p));
+  }
+  let cuadroPendiente = false;
+  function actualizarScroll(){
+    cuadroPendiente = false;
+    const y = window.scrollY;
+    navegacion.classList.toggle('compacto', y > 60);
+    if (prefiereMenosMovimiento) return;
+    if (y < 1400) capasParallax.forEach(el => { el.style.translate = `0 ${(y * el.dataset.parallax).toFixed(1)}px`; });
+    fotosParallax.forEach(img => { img.style.translate = `0 ${(posicionEnPantalla(img.parentElement) * 6.5).toFixed(2)}%`; });
+    if (seccionCobertura) seccionCobertura.style.setProperty('--py', posicionEnPantalla(seccionCobertura).toFixed(3));
+  }
+  function pedirActualizacion(){
+    if (cuadroPendiente) return;
+    cuadroPendiente = true;
+    requestAnimationFrame(actualizarScroll);
+  }
+  window.addEventListener('scroll', pedirActualizacion, { passive: true });
+  window.addEventListener('resize', pedirActualizacion);
+  actualizarScroll();
 
   // Mascota que se desplaza por el costado según el scroll
   const mascota = document.getElementById('mascotaFlotante');
@@ -130,7 +201,8 @@ window.addEventListener('resize', actualizarBarraProgreso);
 actualizarBarraProgreso();
 
 // Transición suave al navegar entre páginas del sitio
-const prefiereMenosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// (al volver con el botón Atrás se quita el desvanecido; si no, la página quedaba en blanco)
+window.addEventListener('pageshow', () => document.body.classList.remove('pagina-saliendo'));
 if (!prefiereMenosMovimiento) {
   document.querySelectorAll('a[href$=".html"]').forEach(enlace => {
     enlace.addEventListener('click', function (e) {

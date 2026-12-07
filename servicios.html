@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="remodelacion.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <div class="barra-progreso" id="barraProgreso"></div>
@@ -23,11 +25,11 @@
       <a href="servicios.html" class="actual">Servicios</a>
          <a href="organigrama.html">Organigrama</a>
       <a href="politicas.html">Políticas</a>
-      <a href="https://docs.google.com/spreadsheets/d/1b56hkMmD1QkaJpDe_P7QhkHKZt-CaS12/edit?usp=sharing&ouid=108665710890729608953&rtpof=true&sd=true" class="enlace-excel" target="_blank" rel="noopener"></svg>Cronograma</a>
+      <a href="https://docs.google.com/spreadsheets/d/1b56hkMmD1QkaJpDe_P7QhkHKZt-CaS12/edit?usp=sharing&ouid=108665710890729608953&rtpof=true&sd=true" class="enlace-excel" target="_blank" rel="noopener">Cronograma</a>
       <a href="contacto.html">Contacto</a>
     </nav>
     <a href="contacto.html" class="boton boton-solido nav-cta">Escríbenos</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil"><span></span><span></span><span></span></button>
   </div>
   <div class="contenedor" id="menu-movil">
     <a href="index.html">Inicio</a>
@@ -35,26 +37,25 @@
     <a href="servicios.html" class="actual">Servicios</a>
     <a href="organigrama.html">Organigrama</a>
     <a href="politicas.html">Políticas</a>
-    <a href="https://docs.google.com/spreadsheets/d/1b56hkMmD1QkaJpDe_P7QhkHKZt-CaS12/edit?usp=sharing&ouid=108665710890729608953&rtpof=true&sd=true" class="enlace-excel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Excel</a>
       <a href="https://docs.google.com/spreadsheets/d/1b56hkMmD1QkaJpDe_P7QhkHKZt-CaS12/edit?usp=sharing&ouid=116970334798780749436&rtpof=true&sd=true" target="_blank" rel="noopener">Cronograma</a>
       <a href="contacto.html">Contacto</a>
   </div>
 </header>
 
 <div class="banner-pagina">
-  <img src="servicios-banner.png" alt="Equipo de Sabor y Sazón S.A.S. presentando su propuesta de catering a clientes empresariales">
+  <img data-parallax="0.3" src="servicios-banner.png" alt="Equipo de Sabor y Sazón S.A.S. presentando su propuesta de catering a clientes empresariales">
 </div>
 
 <section id="servicios">
   <div class="contenedor">
-    <div class="encabezado-seccion reveal">
-      <span class="eyebrow">Qué hacemos</span>
-      <h2>Nuestros servicios</h2>
-      <p>Cuatro formas de llevar comida saludable a tu empresa y a tus eventos, sin depender de un local físico.</p>
+    <div class="encabezado-seccion">
+      <span class="eyebrow anim-fade">Qué hacemos</span>
+      <h2 class="anim-texto">Nuestros servicios</h2>
+      <p class="anim-subir">Cuatro formas de llevar comida saludable a tu empresa y a tus eventos, sin depender de un local físico.</p>
     </div>
 
-    <div class="grid-servicios">
-      <div class="tarjeta-servicio reveal" style="--acento:var(--verde-lima)">
+    <div class="grid-servicios escalonado" data-efecto="subir">
+      <div class="tarjeta-servicio" style="--acento:var(--verde-lima)">
         <span class="num">01</span>
         <div class="icono">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -65,7 +66,7 @@
         <p>Diseñamos y servimos la alimentación ideal para tus reuniones de trabajo, capacitaciones, lanzamientos y juntas directivas, garantizando puntualidad y una presentación impecable.</p>
       </div>
 
-      <div class="tarjeta-servicio reveal" style="--acento:var(--dorado)">
+      <div class="tarjeta-servicio" style="--acento:var(--dorado)">
         <span class="num">02</span>
         <div class="icono">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -76,7 +77,7 @@
         <p>Ofrecemos un servicio diario o periódico de refrigerios saludables para los empleados de tu empresa, preparados bajo estrictos protocolos de bioseguridad y manipulación de alimentos.</p>
       </div>
 
-      <div class="tarjeta-servicio reveal" style="--acento:var(--naranja)">
+      <div class="tarjeta-servicio" style="--acento:var(--naranja)">
         <span class="num">03</span>
         <div class="icono">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -87,7 +88,7 @@
         <p>Cubrimos banquetes, celebraciones y eventos especiales de cualquier tamaño o formato, ofreciendo menús personalizados para que disfrutes de una experiencia gastronómica inolvidable.</p>
       </div>
 
-      <div class="tarjeta-servicio reveal" style="--acento:var(--teja)">
+      <div class="tarjeta-servicio" style="--acento:var(--teja)">
         <span class="num">04</span>
         <div class="icono">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -99,7 +100,7 @@
       </div>
     </div>
 
-    <div class="banner-presupuesto reveal">
+    <div class="banner-presupuesto anim-zoom">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
       <p>Nos acomodamos a <span>tu presupuesto</span>, dándote calidad y buen servicio.</p>
     </div>
@@ -107,7 +108,7 @@
 </section>
 
 <footer class="pie-ligero">
-  <div class="contenedor pie-ligero-inner">
+  <div class="contenedor pie-ligero-inner anim-fade">
     <a href="index.html" class="logo"><img src="logo.jpeg" alt="Sabor y Sazón S.A.S." class="logo-img">Sabor y Sazón S.A.S.</a>
     <nav class="pie-ligero-links">
       <a href="index.html">Inicio</a>
@@ -133,6 +134,7 @@
   <img src="mascota.png" alt="">
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="script.js"></script>
 
 </body>

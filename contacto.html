@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="remodelacion.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <div class="barra-progreso" id="barraProgreso"></div>
@@ -27,7 +29,7 @@
       <a href="contacto.html" class="actual">Contacto</a>
     </nav>
     <a href="contacto.html" class="boton boton-solido nav-cta">Escríbenos</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil"><span></span><span></span><span></span></button>
   </div>
   <div class="contenedor" id="menu-movil">
     <a href="index.html">Inicio</a>
@@ -36,23 +38,22 @@
     <a href="organigrama.html">Organigrama</a>
     <a href="https://docs.google.com/spreadsheets/d/1b56hkMmD1QkaJpDe_P7QhkHKZt-CaS12/edit?usp=sharing&ouid=116970334798780749436&rtpof=true&sd=true" target="_blank" rel="noopener">Cronograma</a>
     <a href="politicas.html">Políticas</a>
-    <a href="https://docs.google.com/spreadsheets/d/1b56hkMmD1QkaJpDe_P7QhkHKZt-CaS12/edit?usp=sharing&ouid=108665710890729608953&rtpof=true&sd=true" class="enlace-excel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Excel</a>
       <a href="contacto.html" class="actual">Contacto</a>
   </div>
 </header>
 
 <div class="banner-pagina">
-  <img src="contacto-banner.jpg" alt="Asesor de servicio de Sabor y Sazón S.A.S. atendiendo a un cliente por teléfono">
+  <img data-parallax="0.3" src="contacto-banner.jpg" alt="Asesor de servicio de Sabor y Sazón S.A.S. atendiendo a un cliente por teléfono">
 </div>
 
 <section id="redes">
   <div class="contenedor">
-    <div class="encabezado-seccion reveal">
-      <span class="eyebrow">Comunidad</span>
-      <h2>Redes sociales</h2>
-      <p>Muy pronto estaremos en redes sociales para compartir contigo todo lo que preparamos.</p>
+    <div class="encabezado-seccion">
+      <span class="eyebrow anim-fade">Comunidad</span>
+      <h2 class="anim-texto">Redes sociales</h2>
+      <p class="anim-subir">Muy pronto estaremos en redes sociales para compartir contigo todo lo que preparamos.</p>
     </div>
-    <div class="redes-fila reveal">
+    <div class="redes-fila escalonado" data-efecto="zoom">
       <span class="icono-red" title="Instagram próximamente">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
       </span>
@@ -63,25 +64,25 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M15 8h-2a2 2 0 0 0-2 2v10M9 13h6"/><circle cx="12" cy="12" r="9"/></svg>
       </span>
     </div>
-    <span class="proximamente">Próximamente</span>
+    <span class="proximamente anim-fade">Próximamente</span>
   </div>
 </section>
 
 <!-- ================= PQRSF ================= -->
 <section id="pqrsf">
   <div class="contenedor">
-    <div class="encabezado-seccion reveal">
-      <span class="eyebrow">Servicio al cliente</span>
-      <h2>Contáctanos (PQRSF)</h2>
-      <p>Aquí puedes dejar cualquier petición, queja, reclamo, solicitud o felicitación. Al enviar el formulario se abrirá WhatsApp con tu mensaje listo para enviarnos.</p>
+    <div class="encabezado-seccion">
+      <span class="eyebrow anim-fade">Servicio al cliente</span>
+      <h2 class="anim-texto">Contáctanos (PQRSF)</h2>
+      <p class="anim-subir">Aquí puedes dejar cualquier petición, queja, reclamo, solicitud o felicitación. Al enviar el formulario se abrirá WhatsApp con tu mensaje listo para enviarnos.</p>
     </div>
 
-    <div class="pqrs-grid reveal">
-      <div class="pqrs-foto">
+    <div class="pqrs-grid">
+      <div class="pqrs-foto anim-zoom">
         <img src="pqrsf.png" alt="Atención al cliente Sabor y Sazón S.A.S. — Peticiones, Quejas, Reclamos, Solicitudes y Felicitaciones">
       </div>
 
-      <form class="pqrs-form" id="formPqrs">
+      <form class="pqrs-form anim-subir" id="formPqrs">
         <div class="campo">
           <label for="pqrsNombre">Nombre</label>
           <input type="text" id="pqrsNombre" placeholder="Tu nombre" required>
@@ -104,7 +105,9 @@
               <option>Petición</option>
               <option>Queja</option>
               <option>Reclamo</option>
+              <option>Solicitud</option>
               <option>Sugerencia</option>
+              <option>Felicitación</option>
               <option>Garantía</option>
             </select>
           </div>
@@ -139,13 +142,13 @@
 
 <footer id="contacto">
   <div class="contenedor contacto-grid">
-    <div class="reveal">
-      <span class="eyebrow" style="color:#FFFEF9;">Hablemos</span>
-      <h2 style="margin-top:.6rem;">Lleva Sabor y Sazón S.A.S. a tu empresa</h2>
-      <p class="lead">Escríbenos y arma con nosotros el servicio de alimentación, evento o refrigerio que tu empresa necesita.</p>
+    <div>
+      <span class="eyebrow anim-fade" style="color:#FFFEF9;">Hablemos</span>
+      <h2 class="anim-texto" style="margin-top:.6rem;">Lleva Sabor y Sazón S.A.S. a tu empresa</h2>
+      <p class="lead anim-subir">Escríbenos y arma con nosotros el servicio de alimentación, evento o refrigerio que tu empresa necesita.</p>
     </div>
 
-    <div class="contacto-tarjetas reveal">
+    <div class="contacto-tarjetas escalonado" data-efecto="subir">
       <a class="contacto-item" href="https://wa.me/573125788604?text=Hola%20Sabor%20y%20Saz%C3%B3n%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" style="background:rgba(185,191,17,0.22);border-color:rgba(185,191,17,0.5);">
         <span class="icono-c"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 20.4z"/><path d="M8.5 9.5c0 3 2.5 5.5 5.5 5.5.6 0 1-.6.7-1.1l-.9-1.4c-.2-.3-.6-.4-.9-.2l-.7.4a4 4 0 0 1-2-2l.4-.7c.2-.3.1-.7-.2-.9L9 8.3c-.5-.3-1.1.1-1.1.7Z"/></svg></span>
         <span><b>Chatea por WhatsApp</b><span>Respuesta rápida</span></span>
@@ -180,6 +183,7 @@
   <img src="mascota.png" alt="">
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="script.js"></script>
 
 </body>

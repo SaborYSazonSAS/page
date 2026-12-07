@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="remodelacion.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <div class="barra-progreso" id="barraProgreso"></div>
@@ -23,10 +25,11 @@
       <a href="servicios.html">Servicios</a>
       <a href="organigrama.html" class="actual">Organigrama</a>
       <a href="politicas.html">Políticas</a>
-      <a href="https://docs.google.com/spreadsheets/d/1b56hkMmD1QkaJpDe_P7QhkHKZt-CaS12/edit?usp=sharing&ouid=108665710890729608953&rtpof=true&sd=true" class="enlace-excel" target="_blank" rel="noopener"></svg>Cronograma</a>
+      <a href="https://docs.google.com/spreadsheets/d/1b56hkMmD1QkaJpDe_P7QhkHKZt-CaS12/edit?usp=sharing&ouid=108665710890729608953&rtpof=true&sd=true" class="enlace-excel" target="_blank" rel="noopener">Cronograma</a>
       <a href="contacto.html">Contacto</a>
+    </nav>
     <a href="contacto.html" class="boton boton-solido nav-cta">Escríbenos</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil"><span></span><span></span><span></span></button>
   </div>
   <div class="contenedor" id="menu-movil">
     <a href="index.html">Inicio</a>
@@ -34,19 +37,20 @@
     <a href="servicios.html">Servicios</a>
     <a href="organigrama.html" class="actual">Organigrama</a>
     <a href="politicas.html">Políticas</a>
-      <a href="contacto.html">Contacto</a>
+    <a href="https://docs.google.com/spreadsheets/d/1b56hkMmD1QkaJpDe_P7QhkHKZt-CaS12/edit?usp=sharing&ouid=116970334798780749436&rtpof=true&sd=true" target="_blank" rel="noopener">Cronograma</a>
+    <a href="contacto.html">Contacto</a>
   </div>
 </header>
 
 <section id="organigrama" class="seccion-imagen">
   <div class="contenedor">
-    <div class="encabezado-seccion reveal">
-      <span class="eyebrow">Nuestro equipo</span>
-      <h2>Organigrama</h2>
-      <p>Así está organizado el equipo de Sabor y Sazón S.A.S. Pasa el mouse sobre cada cargo para ver sus funciones.</p>
+    <div class="encabezado-seccion">
+      <span class="eyebrow anim-fade">Nuestro equipo</span>
+      <h2 class="anim-texto">Organigrama</h2>
+      <p class="anim-subir">Así está organizado el equipo de Sabor y Sazón S.A.S. Pasa el mouse sobre cada cargo para ver sus funciones.</p>
     </div>
 
-    <div class="organigrama-interactivo reveal">
+    <div class="organigrama-interactivo">
       <svg class="hoja-decorativa sup-der" viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
         <path d="M10 50 Q30 10 90 10 Q70 50 10 50Z" fill="#B9BF11"/>
         <path d="M15 45 Q40 15 85 14" stroke="#3E5902" stroke-width="2" fill="none"/>
@@ -56,13 +60,13 @@
         <path d="M15 45 Q40 15 85 14" stroke="#3E5902" stroke-width="2" fill="none"/>
       </svg>
 
-      <div class="gerente-centro">
+      <div class="gerente-centro anim-zoom">
         <div tabindex="0" class="nodo-org nodo-raiz" style="max-width:260px;">
           <span class="icono-nodo"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg></span>
           Gerente<div class="rol-info" role="tooltip"><strong class="rol-titulo">Gerente</strong><ul><li>Dirige y toma las decisiones principales de la empresa.</li><li>Supervisa todas las áreas.</li><li>Asegura el cumplimiento de los objetivos.</li></ul></div>
         </div>
       </div>
-      <div id="grid-jefes" class="grid-organigrama">
+      <div id="grid-jefes" class="grid-organigrama escalonado" data-efecto="subir" data-inicio="250">
 
         <div class="columna-rol">
           <div tabindex="0" class="nodo-org nodo-admin">
@@ -130,20 +134,20 @@
 
 <section id="procesos" class="seccion-imagen alterna">
   <div class="contenedor">
-    <div class="encabezado-seccion reveal">
-      <span class="eyebrow">Cómo trabajamos</span>
-      <h2>Mapa de procesos</h2>
-      <p>Procesos estratégicos, misionales y de apoyo que garantizan calidad e inocuidad en cada entrega.</p>
+    <div class="encabezado-seccion">
+      <span class="eyebrow anim-fade">Cómo trabajamos</span>
+      <h2 class="anim-texto">Mapa de procesos</h2>
+      <p class="anim-subir">Procesos estratégicos, misionales y de apoyo que garantizan calidad e inocuidad en cada entrega.</p>
     </div>
 
-    <div class="marco-imagen reveal">
+    <div class="marco-imagen anim-zoom">
       <img src="mapa-procesos.jpeg" alt="Mapa de procesos de Sabor y Sazón S.A.S.: procesos estratégicos, procesos misionales de gestión de pedidos, compras, producción, control de calidad, empaque, entrega y servicio postventa, y procesos de apoyo" loading="lazy">
     </div>
   </div>
 </section>
 
 <footer class="pie-ligero">
-  <div class="contenedor pie-ligero-inner">
+  <div class="contenedor pie-ligero-inner anim-fade">
     <a href="index.html" class="logo"><img src="logo.jpeg" alt="Sabor y Sazón S.A.S." class="logo-img">Sabor y Sazón S.A.S.</a>
     <nav class="pie-ligero-links">
       <a href="index.html">Inicio</a>
@@ -169,6 +173,7 @@
   <img src="mascota.png" alt="">
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="script.js"></script>
 
 </body>
